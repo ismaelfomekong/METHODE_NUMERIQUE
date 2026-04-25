@@ -1,1 +1,38 @@
+clc ; clear all
+% methode analytique
+x1=1:0.01:3
+u1=-x1.^4/12 + 3*x1.^2/4 + x1/3 -1
+figure(1)
+plot(x1,u1,'r','linewidth',2)
+xlabel('axe des abscisse')
+ylabel('axe des ordonnees')
+
+% methode des differences finis
+n=100
+h=2/(n+1)
+x=1:h:3
+x=linspace(1,3,n+2)
+b=zeros(n,1)
+a=zeros(n)
+for i=1:n
+    b(i,1)=h^2*(x(i+1).^2-3/2)
+    a(i,i)=2
+end
+for i=1:n-1
+    a(i,i+1)=-1
+    a(i+1,i)=-1
+end
+u=inv(a)*b
+y1=[0;u;0]
+figure(2)
+plot(x,y1,'linewidth',2)
+xlabel('axe des abscisse')
+ylabel('axe des ordonnees')
+
+% superposition des deux courbes
+figure(3)
+plot(x1,u1,'r+','linewidth',2)
+hold on
+plot(x,y1,'linewidth',2)
+
 
